@@ -2,11 +2,11 @@
 
 The editor backend was developed as a web-application based on Python using Flask and the corresponding extensions to create REST APIs. The next figure shows how the backend component integrates with the editor's frontend and other sonata components as well as GitHub to store and share network service projects. The backend utilizes in particular the tools provided by son-cli to do workspace, project and package handling during network service development. This avoids code replication and ensures that the editor stays compatible with the latest package formats supported by son-cli. The shown integration with son-catalogues is still available, however since the SDK catalogues where removed from the SDK during the project the integration became optional.
 
-![Editor deployment](img/D33_son_editor_deployment.png)
+![Editor components](img/D33_son_editor_components.png)
 
 ### Project Structure
 
-The root folder contains set-up scripts and docker file configurations. Furthermore, the functionalities are split in different components which are reflected by the hierarchy of the project's file structure as shown in [[fig:soneditorfiles]].
+The root folder contains set-up scripts and docker file configurations. Furthermore, the functionalities are split in different components which are reflected by the hierarchy of the project's file structure.
 
 The source code is split into the following parts:
 * **API Modules (apis):** The API modules, implemented as Flask RESTPlus resources that receive and interpret the requests from the frontend and relay those calls to the corresponding implementation modules. All API namespaces are registered on the main application from the module's initializer.
@@ -16,7 +16,7 @@ The source code is split into the following parts:
 * **Utility Functions (util):** The utility functions are a collection of small tools that are used to load and write descriptors, communicate to the son-cli tools and formatting the responses that are returned to the frontend.
 * **Test Cases (tests):** This module defines the unit tests.	
 
-[[image]]
+![Editor structure](img/D33_son_editor_strcture.png)
 
 ### Data Management
 The most important task of the backend server is storing and serving the VNF and NS descriptors on demand of the frontend. In this section we will explain how a database and the file system is used to manage and serve the descriptors.
@@ -24,7 +24,7 @@ The most important task of the backend server is storing and serving the VNF and
 #### Database
 To make the descriptor accessible as fast as possible and to tie the data to a particular user, workspace and project we used a relational database represented by the ORM-Models of SQL-Alchemy. This way we could quickly find and serve the descriptors requested by the frontend. The following figure shows the ER model of the used database schema.
 
-[[image]]
+![Editor database schema](img/D33_son_editor_db_schema.png)
 
 #### Descriptor Files
 
@@ -43,15 +43,15 @@ Another feature we use GitHub for is the project sharing mechanism. The GitHub i
 ## Frontend
 The editor frontend represents the user interface to interact with son-editor. It is implemented in JavaScript using a couple of modern UI and frontend libraries. fig:soneditorfrontend shows its general structure and its code modularization. The frontend offers several views to manipulate different artifacts of a SONATA network service project. Starting from the main page, a user can create, update, delete and configure workspaces in which projects can be created. These workspaces correspond to the workspaces used by the son-cli tools. In the project view, network service projects can be created, updated, deleted or be shared on GitHub. The frontend then offers two different editors. One to manipulate network service descriptors (NSD) and one to manipulate virtual network function descriptors (VNFD).
 
-[image]
+![Editor frontend](img/D33_son_editor_frontend.png)
 
 ### NS Editor
 The NSD editor offers a graph-based view to compose and manipulate NSDs. All existing components (VNFs, connection points, E-LAN and E-Line connections) for constructing a NS are displayed on the left side of the editor and can be drag and dropped to the editing area on the right side. By clicking the connection points of two components the user can create connections between them to define forwarding graphs. Besides this graphical representation, the user can always switch to the text-based editor view in which the descriptors can be directly manipulated. This allows, e.g., the annotation of descriptor elements with properties not defined when the editor was implemented. fig:soneditornsview shows an example graph of a network service consisting of three VNFs, three connection points and a management E-LAN.
 
-[image]
+![Editor screenshot NS](img/Screenshot_network_editor.png)
 
 
 ### VNF Editor
 The VNFD editor offers a form-based view to manipulate VNFDs. This view is not statically programmed but is automatically generated based on the schemas configured for the given projects. As default, the editor only shows input fields for properties marked defined as required by the schemas. Using this, the interface presented to the user is simplified which lowers the burden for new users. However, if additional, optional fields are required for the VNFD, they can be added to the form by selecting them from a drop-down interface. The VNFD editor also uses the schemas to do simple live validation of the user inputs as shown in fig:soneditorvnfview. On top of the screen the missing inputs are presented to the user. This reduces the risk of adding bugs to VNFDs.
 
-[image]
+![Editor screenshot VNF](img/D33_son_editor_validation.jpg)
