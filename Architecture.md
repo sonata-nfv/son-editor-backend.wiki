@@ -2,7 +2,7 @@
 
 The editor backend was developed as a web-application based on Python using Flask and the corresponding extensions to create REST APIs. The next figure shows how the backend component integrates with the editor's frontend and other sonata components as well as GitHub to store and share network service projects. The backend utilizes in particular the tools provided by son-cli to do workspace, project and package handling during network service development. This avoids code replication and ensures that the editor stays compatible with the latest package formats supported by son-cli. The shown integration with son-catalogues is still available, however since the SDK catalogues where removed from the SDK during the project the integration became optional.
 
-[image]
+![Editor deployment](img/D33_son_editor_deployment.png)
 
 ### Project Structure
 
