@@ -13,14 +13,14 @@ The editor (frontend and backend) can be installed and deployed as single Docker
     * `Save` and collect the generated `ClientID` and `ClientSecretnt` for step 4
 2. Clone this repository:
     * `git clone https://github.com/sonata-nfv/son-editor-backend`
-3. Switch to `son-editor-backend` folder:
+3. Switch to the `son-editor-backend` folder:
     * `cd son-editor-backend/`
-4. Add GitHub OAuth `ClientID` and `ClientSecret` to `config.yaml`
+4. Add the GitHub OAuth `ClientID` and `ClientSecret` to `config.yaml`
     * `vim config.yaml`
 5. Build and run container:
     * `docker-compose up`
 
-Open your web browser and point to your server / local machine, e.g., `http://localhost/` and login to the editor using your GitHub account.
+Open your web browser and point to your server / local machine, e.g., `http://localhost/` and log to the editor using your GitHub account.
 
 ## Development
 
@@ -29,7 +29,6 @@ We recommend using [venv](https://docs.python.org/dev/tutorial/venv.html). If yo
 and install [son-cli:v2](https://github.com/sonata-nfv/son-cli/tree/v2.0).
 
 * `pip install git+https://github.com/sonata-nfv/son-cli.git`
-* `python setup.py install`
 * `python setup.py develop`
 
 To re-build the container:
